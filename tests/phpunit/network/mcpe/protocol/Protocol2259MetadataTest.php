@@ -59,4 +59,20 @@ final class Protocol2259MetadataTest extends TestCase{
 		self::assertTrue(PlayerToggleArmorVisibilityRequestPacket::create(true)->isHideArmor());
 		self::assertFalse(PlayerToggleArmorVisibilityRequestPacket::create(false)->isHideArmor());
 	}
+
+	public function testVirtualContainerCloseValidatesAndStoresFields() : void{
+		$packet = VirtualContainerClosePacket::create(
+			123,
+			VirtualContainerClosePacket::KIND_CLOSED,
+			VirtualContainerClosePacket::CAUSE_USER_CLOSED
+		);
+		self::assertSame(123, $packet->getSessionId());
+		self::assertSame(VirtualContainerClosePacket::KIND_CLOSED, $packet->getKind());
+		self::assertSame(VirtualContainerClosePacket::CAUSE_USER_CLOSED, $packet->getCause());
+	}
+
+	public function testVirtualContainerCloseRejectsInvalidSessionId() : void{
+		$this->expectException(\InvalidArgumentException::class);
+		VirtualContainerClosePacket::create(0, VirtualContainerClosePacket::KIND_REQUEST, VirtualContainerClosePacket::CAUSE_UNKNOWN);
+	}
 }
