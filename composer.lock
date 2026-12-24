@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "aae33443cd21b53d3a8a20c11b48521b",
+    "content-hash": "e4fb3af7b799e6e31ced42522c156def",
     "packages": [
         {
             "name": "adhocore/json-comment",
@@ -208,12 +208,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/eriosdmaster/BedrockData.git",
-                "reference": "ee05a4d6563fb28099f8f2801433676666db7fac"
+                "reference": "9eb94560d75b04703ee1fdf0e5c34098cf7967e4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eriosdmaster/BedrockData/zipball/ee05a4d6563fb28099f8f2801433676666db7fac",
-                "reference": "ee05a4d6563fb28099f8f2801433676666db7fac",
+                "url": "https://api.github.com/repos/eriosdmaster/BedrockData/zipball/9eb94560d75b04703ee1fdf0e5c34098cf7967e4",
+                "reference": "9eb94560d75b04703ee1fdf0e5c34098cf7967e4",
                 "shasum": ""
             },
             "type": "library",
@@ -259,12 +259,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/eriosdmaster/BedrockProtocol.git",
-                "reference": "be8ca2e454f3556c05cbd8e53fa7982a6fad53de"
+                "reference": "757f91450f90ccb6b58d027eca9aeb836c070751"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/be8ca2e454f3556c05cbd8e53fa7982a6fad53de",
-                "reference": "be8ca2e454f3556c05cbd8e53fa7982a6fad53de",
+                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/757f91450f90ccb6b58d027eca9aeb836c070751",
+                "reference": "757f91450f90ccb6b58d027eca9aeb836c070751",
                 "shasum": ""
             },
             "require": {
@@ -1751,6 +1751,42 @@
                 }
             ],
             "time": "2026-07-06T14:50:35+00:00"
+        },
+        {
+            "name": "pocketmine/ext-encoding-polyfill",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/pmmp/ext-encoding-polyfill.git",
+                "reference": "839c745c7bc2712a634c9522e05fbed2f188a5fb"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/pmmp/ext-encoding-polyfill/zipball/839c745c7bc2712a634c9522e05fbed2f188a5fb",
+                "reference": "839c745c7bc2712a634c9522e05fbed2f188a5fb",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.4 || ^8.0",
+                "pocketmine/binaryutils": "~0.2.0"
+            },
+            "provide": {
+                "ext-encoding": "1.0.0"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "./src/polyfill.php"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Polyfill for ext-encoding extension",
+            "support": {
+                "issues": "https://github.com/pmmp/ext-encoding-polyfill/issues",
+                "source": "https://github.com/pmmp/ext-encoding-polyfill/tree/1.0.0"
+            }
         },
         {
             "name": "sebastian/cli-parser",
