@@ -1038,4 +1038,25 @@ class InGamePacketHandler extends PacketHandler{
 	public function handleVirtualContainerClose(\pocketmine\network\mcpe\protocol\VirtualContainerClosePacket $packet) : bool{
 		return true;
 	}
+	/**
+	 * These 1.26.60 client requests are decoded and safely ignored until
+	 * matchmaking, signed-audio registration and cursor-drag inventory flows
+	 * are implemented by the server.
+	 */
+	public function handleServerboundStonecutterSetRecipe(\\pocketmine\\network\\mcpe\\protocol\\ServerboundStonecutterSetRecipePacket $packet) : bool{
+		return true;
+	}
+
+	public function handleServerboundMatchmakingCancel(\\pocketmine\\network\\mcpe\\protocol\\ServerboundMatchmakingCancelPacket $packet) : bool{
+		return true;
+	}
+
+	public function handleServerboundCursorItemDrag(\\pocketmine\\network\\mcpe\\protocol\\ServerboundCursorItemDragPacket $packet) : bool{
+		return true;
+	}
+
+	public function handleServerboundRegisterAudioContent(\\pocketmine\\network\\mcpe\\protocol\\ServerboundRegisterAudioContentPacket $packet) : bool{
+		return true;
+	}
+
 }
