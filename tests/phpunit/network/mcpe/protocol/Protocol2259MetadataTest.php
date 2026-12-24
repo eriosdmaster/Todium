@@ -44,6 +44,10 @@ final class Protocol2259MetadataTest extends TestCase{
 			PlayerToggleArmorVisibilityRequestPacket::class,
 			$pool->getPacketById(ProtocolInfo::PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST_PACKET)
 		);
+		self::assertInstanceOf(
+			VirtualContainerClosePacket::class,
+			$pool->getPacketById(ProtocolInfo::VIRTUAL_CONTAINER_CLOSE_PACKET)
+		);
 	}
 
 	public function testOnlineMusicRequestValidatesSoundEventName() : void{
