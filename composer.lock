@@ -208,12 +208,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/eriosdmaster/BedrockData.git",
-                "reference": "2e60e1b97e10a6305ec0cd738b11168dba78b005"
+                "reference": "1b4a8ec8acc9e5d61132769aa6ea143664165f99"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eriosdmaster/BedrockData/zipball/2e60e1b97e10a6305ec0cd738b11168dba78b005",
-                "reference": "2e60e1b97e10a6305ec0cd738b11168dba78b005",
+                "url": "https://api.github.com/repos/eriosdmaster/BedrockData/zipball/1b4a8ec8acc9e5d61132769aa6ea143664165f99",
+                "reference": "1b4a8ec8acc9e5d61132769aa6ea143664165f99",
                 "shasum": ""
             },
             "type": "library",
