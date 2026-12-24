@@ -166,11 +166,23 @@ if($eng === null){
 	exit(1);
 }
 
-$mojangRaw = file_get_contents("https://raw.githubusercontent.com/Mojang/bedrock-samples/refs/heads/main/resource_pack/texts/en_US.lang");
+$mojangUrl = "https://raw.githubusercontent.com/Mojang/bedrock-samples/refs/heads/main/resource_pack/texts/en_US.lang";
+$httpContext = stream_context_create(["http" => ["timeout" => 20, "user_agent" => "Todium translation verifier"]]);
+$mojangRaw = false;
+for($attempt = 1; $attempt <= 5; ++$attempt){
+	$mojangRaw = @file_get_contents($mojangUrl, false, $httpContext);
+	if($mojangRaw !== false){
+		break;
+	}
+	if($attempt < 5){
+		usleep($attempt * 500000);
+	}
+}
 if($mojangRaw === false){
-	fwrite(STDERR, "Failed to fetch official Mojang sources for verification\n");
+	fwrite(STDERR, "Failed to fetch official Mojang sources after 5 attempts\\n");
 	exit(1);
 }
+
 $mojang = parse_mojang_language_defs($mojangRaw);
 
 $knownBadKeysRaw = file_get_contents($argv[1] . "/known-bad-keys.json");
