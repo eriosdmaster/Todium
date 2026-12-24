@@ -1019,7 +1019,7 @@ class InGamePacketHandler extends PacketHandler{
 	 * vanilla server. Accept the request without granting playback or trusting
 	 * client-provided sound identifiers.
 	 */
-	public function handleServerboundRequestOnlineMusicPlayback(\\pocketmine\\network\\mcpe\\protocol\\ServerboundRequestOnlineMusicPlaybackPacket $packet) : bool{
+	public function handleServerboundRequestOnlineMusicPlayback(\pocketmine\network\mcpe\protocol\ServerboundRequestOnlineMusicPlaybackPacket $packet) : bool{
 		return true;
 	}
 
@@ -1027,7 +1027,7 @@ class InGamePacketHandler extends PacketHandler{
 	 * Armor visibility is a local presentation preference. The server does not
 	 * mutate authoritative equipment state in response to this request.
 	 */
-	public function handlePlayerToggleArmorVisibilityRequest(\\pocketmine\\network\\mcpe\\protocol\\PlayerToggleArmorVisibilityRequestPacket $packet) : bool{
+	public function handlePlayerToggleArmorVisibilityRequest(\pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket $packet) : bool{
 		return true;
 	}
 }
