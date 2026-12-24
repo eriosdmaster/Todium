@@ -52,6 +52,8 @@ PocketMine-MP / BedrockProtocol implementation as the code baseline.
 The current development branch contains first-pass packet implementations for:
 - `ServerboundRequestOnlineMusicPlaybackPacket` (0x16a);
 - `PlayerToggleArmorVisibilityRequestPacket` (0x16c);
+- `ClientboundOnlineMusicPlaybackResponsePacket` (0x16b);
+- `ClientboundMusicPlaybackFailurePacket` (0x16d);
 - `VirtualContainerClosePacket` (0x16f).
 
 These packets are registered in Todium's local PacketPool override and have
