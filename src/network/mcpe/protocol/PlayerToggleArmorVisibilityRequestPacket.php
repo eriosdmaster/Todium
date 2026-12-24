@@ -38,6 +38,6 @@ final class PlayerToggleArmorVisibilityRequestPacket extends DataPacket implemen
 	public function handle(PacketHandlerInterface $handler) : bool{
 		return method_exists($handler, "handlePlayerToggleArmorVisibilityRequest")
 			? $handler->handlePlayerToggleArmorVisibilityRequest($this)
-			: false;
+			: true;
 	}
 }
