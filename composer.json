@@ -66,8 +66,7 @@
          "pocketmine\\": [
             "src/",
             "generated/"
-         ],
-         "todium\\": "src/todium/"
+         ]
       },
       "files": [
          "src/CoreConstants.php"
