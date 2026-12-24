@@ -29,7 +29,7 @@ final class Protocol2259MetadataTest extends TestCase{
 		self::assertSame(NetworkSettingsPacket::SCTP_RECOVERY_PROFILE_DEFAULT, $packet->getSctpRecoveryProfile());
 	}
 	public function testNetworkSettingsRejectsUnknownSctpProfile() : void{
-		$this->expectException(\\InvalidArgumentException::class);
+		$this->expectException(\InvalidArgumentException::class);
 		NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0, 3);
 	}
 
@@ -51,7 +51,7 @@ final class Protocol2259MetadataTest extends TestCase{
 		self::assertSame(42, $packet->getRequestId());
 		self::assertSame("music.test", $packet->getSoundEventName());
 
-		$this->expectException(\\InvalidArgumentException::class);
+		$this->expectException(\InvalidArgumentException::class);
 		ServerboundRequestOnlineMusicPlaybackPacket::create(42, "");
 	}
 
