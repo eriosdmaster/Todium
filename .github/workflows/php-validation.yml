@@ -24,7 +24,7 @@ jobs:
           tools: composer:v2
       - name: Print Composer content hash
         run: |
-          php -r '$c=json_decode(file_get_contents("composer.json"), true, 512, JSON_THROW_ON_ERROR); $keys=["name","version","require","require-dev","conflict","replace","provide","minimum-stability","prefer-stable","repositories","extra"]; $r=array_intersect_key($c, array_flip($keys)); if(isset($c["config"]["platform"])) $r["config"]["platform"]=$c["config"]["platform"]; if(isset($c["config"]["policy"])) $r["config"]["policy"]=$c["config"]["policy"]; ksort($r); echo "Computed content hash: ".md5(json_encode($r, 0)).PHP_EOL;'
+          php -r '$c=json_decode(file_get_contents("composer.json"), true, 512, JSON_THROW_ON_ERROR); $keys=["name","version","require","require-dev","conflict","replace","provide","minimum-stability","prefer-stable","repositories","extra"]; $r=array_intersect_key($c, array_flip($keys)); if(isset($c["config"]["platform"])) $r["config.platform"]=$c["config"]["platform"]; if(isset($c["config"]["policy"])) $r["config.policy"]=$c["config"]["policy"]; ksort($r); echo "Computed content hash: ".md5(json_encode($r, 0)).PHP_EOL;'
       - name: Validate composer.json and composer.lock
         run: composer validate --no-check-publish
       - name: Lint PHP sources and tests
