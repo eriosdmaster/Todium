@@ -53,6 +53,6 @@ final class ServerboundRequestOnlineMusicPlaybackPacket extends DataPacket imple
 	public function handle(PacketHandlerInterface $handler) : bool{
 		return method_exists($handler, "handleServerboundRequestOnlineMusicPlayback")
 			? $handler->handleServerboundRequestOnlineMusicPlayback($this)
-			: false;
+			: true;
 	}
 }
