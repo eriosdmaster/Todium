@@ -266,6 +266,7 @@ class PacketPool{
 		$this->registerPacket(new ClientboundOnlineMusicPlaybackResponsePacket());
 		$this->registerPacket(new ClientboundMusicPlaybackFailurePacket());
 		$this->registerPacket(new PlayerToggleArmorVisibilityRequestPacket());
+		$this->registerPacket(new VirtualContainerOpenPacket());
 		$this->registerPacket(new VirtualContainerClosePacket());
 	}
 
