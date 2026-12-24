@@ -208,12 +208,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/eriosdmaster/BedrockData.git",
-                "reference": "02254209be8ef650101f3c86abc3f8dce36323b2"
+                "reference": "367ec135699b6b14ba8a787bb6824af085ea292b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eriosdmaster/BedrockData/zipball/02254209be8ef650101f3c86abc3f8dce36323b2",
-                "reference": "02254209be8ef650101f3c86abc3f8dce36323b2",
+                "url": "https://api.github.com/repos/eriosdmaster/BedrockData/zipball/367ec135699b6b14ba8a787bb6824af085ea292b",
+                "reference": "367ec135699b6b14ba8a787bb6824af085ea292b",
                 "shasum": ""
             },
             "type": "library",
@@ -259,12 +259,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/eriosdmaster/BedrockProtocol.git",
-                "reference": "94de1791c22655bbdb3d42cd920d5abeb760d5e7"
+                "reference": "8dd0c44cf2ef97766741fce3da39666117d29607"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/94de1791c22655bbdb3d42cd920d5abeb760d5e7",
-                "reference": "94de1791c22655bbdb3d42cd920d5abeb760d5e7",
+                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/8dd0c44cf2ef97766741fce3da39666117d29607",
+                "reference": "8dd0c44cf2ef97766741fce3da39666117d29607",
                 "shasum": ""
             },
             "require": {
