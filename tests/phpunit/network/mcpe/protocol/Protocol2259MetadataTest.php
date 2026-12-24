@@ -53,6 +53,10 @@ final class Protocol2259MetadataTest extends TestCase{
 			$pool->getPacketById(ProtocolInfo::PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST_PACKET)
 		);
 		self::assertInstanceOf(
+			VirtualContainerOpenPacket::class,
+			$pool->getPacketById(ProtocolInfo::VIRTUAL_CONTAINER_OPEN_PACKET)
+		);
+		self::assertInstanceOf(
 			VirtualContainerClosePacket::class,
 			$pool->getPacketById(ProtocolInfo::VIRTUAL_CONTAINER_CLOSE_PACKET)
 		);
