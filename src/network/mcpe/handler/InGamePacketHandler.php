@@ -1013,4 +1013,21 @@ class InGamePacketHandler extends PacketHandler{
 		$this->player->emote($packet->getEmoteId());
 		return true;
 	}
+
+	/**
+	 * Online music playback is a client-facing service not implemented by the
+	 * vanilla server. Accept the request without granting playback or trusting
+	 * client-provided sound identifiers.
+	 */
+	public function handleServerboundRequestOnlineMusicPlayback(\\pocketmine\\network\\mcpe\\protocol\\ServerboundRequestOnlineMusicPlaybackPacket $packet) : bool{
+		return true;
+	}
+
+	/**
+	 * Armor visibility is a local presentation preference. The server does not
+	 * mutate authoritative equipment state in response to this request.
+	 */
+	public function handlePlayerToggleArmorVisibilityRequest(\\pocketmine\\network\\mcpe\\protocol\\PlayerToggleArmorVisibilityRequestPacket $packet) : bool{
+		return true;
+	}
 }
