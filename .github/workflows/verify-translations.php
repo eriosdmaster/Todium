@@ -179,7 +179,7 @@ for($attempt = 1; $attempt <= 5; ++$attempt){
 	}
 }
 if($mojangRaw === false){
-	fwrite(STDERR, "Failed to fetch official Mojang sources after 5 attempts\\n");
+	fwrite(STDERR, "Failed to fetch official Mojang sources after 5 attempts\n");
 	exit(1);
 }
 
