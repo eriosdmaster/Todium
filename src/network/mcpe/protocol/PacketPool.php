@@ -263,6 +263,8 @@ class PacketPool{
 		$this->registerPacket(new SendPartyDestinationCookiePacket());
 		$this->registerPacket(new PartyDestinationCookieResponsePacket());
 		$this->registerPacket(new ServerboundRequestOnlineMusicPlaybackPacket());
+		$this->registerPacket(new ClientboundOnlineMusicPlaybackResponsePacket());
+		$this->registerPacket(new ClientboundMusicPlaybackFailurePacket());
 		$this->registerPacket(new PlayerToggleArmorVisibilityRequestPacket());
 		$this->registerPacket(new VirtualContainerClosePacket());
 	}
