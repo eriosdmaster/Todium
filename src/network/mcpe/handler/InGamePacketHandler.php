@@ -1030,4 +1030,12 @@ class InGamePacketHandler extends PacketHandler{
 	public function handlePlayerToggleArmorVisibilityRequest(\pocketmine\network\mcpe\protocol\PlayerToggleArmorVisibilityRequestPacket $packet) : bool{
 		return true;
 	}
+
+	/**
+	 * Virtual containers are not exposed by the vanilla inventory API yet.
+	 * Accept close notifications without changing the player's real inventory.
+	 */
+	public function handleVirtualContainerClose(\pocketmine\network\mcpe\protocol\VirtualContainerClosePacket $packet) : bool{
+		return true;
+	}
 }
