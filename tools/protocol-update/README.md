@@ -47,8 +47,26 @@ Use the Mojang protocol schemas pinned to tag
 for packet IDs, field order, wire types, and enum values. Keep the upstream
 PocketMine-MP / BedrockProtocol implementation as the code baseline.
 
+## Implemented in Todium
+
+The current development branch contains first-pass packet implementations for:
+- `ServerboundRequestOnlineMusicPlaybackPacket` (0x16a);
+- `PlayerToggleArmorVisibilityRequestPacket` (0x16c);
+- `VirtualContainerClosePacket` (0x16f).
+
+These packets are registered in Todium's local PacketPool override and have
+basic metadata, validation, and handler coverage. The online-music and virtual
+container services are not implemented by the vanilla server API; requests
+are safely accepted/ignored rather than pretending that playback or a virtual
+inventory was created. Armor visibility is treated as a client-side display
+preference and does not alter authoritative equipment.
+
+This is a partial implementation, not full 1.26.70 support. In particular,
+ChatPacket, online music response/failure, VirtualContainerOpen, the remaining
+26 changed serializers, and the 1.26.70 data/upgrade schemas are still pending.
+
 The migration still requires:
-1. implementing and testing every changed packet serializer;
+1. implementing and testing every remaining changed packet serializer;
 2. updating PacketPool and PacketHandlerInterface plus all implementers;
 3. removing obsolete packet registrations and references;
 4. updating BedrockData and world/item upgrade data using reproducible sources;
