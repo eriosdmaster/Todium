@@ -29,17 +29,8 @@ jobs:
           php -r '$c=json_decode(file_get_contents("composer.json"), true, 512, JSON_THROW_ON_ERROR); $keys=["name","version","require","require-dev","conflict","replace","provide","minimum-stability","prefer-stable","repositories","extra"]; $r=array_intersect_key($c, array_flip($keys)); if(isset($c["config"]["platform"])) $r["config.platform"]=$c["config"]["platform"]; if(isset($c["config"]["policy"])) $r["config.policy"]=$c["config"]["policy"]; ksort($r); $h=md5(json_encode($r, 0)); $l=json_decode(file_get_contents("composer.lock"), true, 512, JSON_THROW_ON_ERROR); echo "Computed content hash: ".$h.PHP_EOL; echo "Lock content hash: ".$l["content-hash"].PHP_EOL;'
       - name: Refresh Composer lock metadata
         run: composer update pocketmine/ext-encoding-polyfill --with-dependencies --no-install --no-interaction --ignore-platform-reqs
-      - name: Commit Composer lock metadata if needed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add composer.lock
-          if git diff --cached --quiet; then
-            echo "Composer lock metadata is current."
-          else
-            git commit -m "Update encoding polyfill lock [ci skip]"
-            git push
-          fi
+      - name: Show Composer lock changes
+        run: git diff -- composer.lock
       - name: Validate composer.json and composer.lock
         run: composer validate --no-check-publish
       - name: Lint PHP sources and tests
