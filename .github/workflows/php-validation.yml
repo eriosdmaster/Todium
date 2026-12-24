@@ -1,0 +1,31 @@
+name: Todium PHP and dependency validation
+
+on:
+  push:
+    branches:
+      - todium/development
+  pull_request:
+    branches:
+      - todium/development
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+          tools: composer:v2
+      - name: Validate composer.json and composer.lock
+        run: composer validate --no-check-publish
+      - name: Lint PHP sources and tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          find src tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
