@@ -104,3 +104,5 @@ Thanks for your support!
 This project is licensed under LGPL-3.0. Please see the [LICENSE](/LICENSE) file for details.
 
 pmmp/PocketMine are not affiliated with Mojang. All brands and trademarks belong to their respective owners. PocketMine-MP is not a Mojang-approved software, nor is it associated with Mojang.
+
+Temporary validation of the 1.26.70 Composer lock and PHP syntax.
