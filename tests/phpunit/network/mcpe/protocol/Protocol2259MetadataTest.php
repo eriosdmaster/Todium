@@ -28,4 +28,9 @@ final class Protocol2259MetadataTest extends TestCase{
 		$packet = NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0);
 		self::assertSame(NetworkSettingsPacket::SCTP_RECOVERY_PROFILE_DEFAULT, $packet->getSctpRecoveryProfile());
 	}
+	public function testNetworkSettingsRejectsUnknownSctpProfile() : void{
+		$this->expectException(\\InvalidArgumentException::class);
+		NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0, 3);
+	}
+
 }
