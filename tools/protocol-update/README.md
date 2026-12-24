@@ -52,6 +52,7 @@ PocketMine-MP / BedrockProtocol implementation as the code baseline.
 The current development branch contains first-pass packet implementations for:
 - `ServerboundRequestOnlineMusicPlaybackPacket` (0x16a);
 - `PlayerToggleArmorVisibilityRequestPacket` (0x16c);
+- `ChatPacket` (0x169), including `SignedChat` and optional `ChatFormatting`;
 - `ClientboundOnlineMusicPlaybackResponsePacket` (0x16b);
 - `ClientboundMusicPlaybackFailurePacket` (0x16d);
 - `VirtualContainerOpenPacket` (0x16e);
