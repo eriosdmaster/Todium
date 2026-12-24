@@ -33,4 +33,30 @@ final class Protocol2259MetadataTest extends TestCase{
 		NetworkSettingsPacket::create(256, NetworkSettingsPacket::COMPRESS_EVERYTHING, false, 0, 0.0, 3);
 	}
 
+
+	public function testNewServerboundPacketsAreRegistered() : void{
+		$pool = new PacketPool();
+		self::assertInstanceOf(
+			ServerboundRequestOnlineMusicPlaybackPacket::class,
+			$pool->getPacketById(ProtocolInfo::SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET)
+		);
+		self::assertInstanceOf(
+			PlayerToggleArmorVisibilityRequestPacket::class,
+			$pool->getPacketById(ProtocolInfo::PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST_PACKET)
+		);
+	}
+
+	public function testOnlineMusicRequestValidatesSoundEventName() : void{
+		$packet = ServerboundRequestOnlineMusicPlaybackPacket::create(42, "music.test");
+		self::assertSame(42, $packet->getRequestId());
+		self::assertSame("music.test", $packet->getSoundEventName());
+
+		$this->expectException(\\InvalidArgumentException::class);
+		ServerboundRequestOnlineMusicPlaybackPacket::create(42, "");
+	}
+
+	public function testArmorVisibilityRequestStoresFlag() : void{
+		self::assertTrue(PlayerToggleArmorVisibilityRequestPacket::create(true)->isHideArmor());
+		self::assertFalse(PlayerToggleArmorVisibilityRequestPacket::create(false)->isHideArmor());
+	}
 }
