@@ -264,6 +264,7 @@ class PacketPool{
 		$this->registerPacket(new PartyDestinationCookieResponsePacket());
 		$this->registerPacket(new ServerboundRequestOnlineMusicPlaybackPacket());
 		$this->registerPacket(new PlayerToggleArmorVisibilityRequestPacket());
+		$this->registerPacket(new VirtualContainerClosePacket());
 	}
 
 	public function registerPacket(Packet $packet) : void{
