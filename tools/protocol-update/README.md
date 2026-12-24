@@ -54,6 +54,7 @@ The current development branch contains first-pass packet implementations for:
 - `PlayerToggleArmorVisibilityRequestPacket` (0x16c);
 - `ClientboundOnlineMusicPlaybackResponsePacket` (0x16b);
 - `ClientboundMusicPlaybackFailurePacket` (0x16d);
+- `VirtualContainerOpenPacket` (0x16e);
 - `VirtualContainerClosePacket` (0x16f).
 
 These packets are registered in Todium's local PacketPool override and have
