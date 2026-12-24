@@ -259,12 +259,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/eriosdmaster/BedrockProtocol.git",
-                "reference": "757f91450f90ccb6b58d027eca9aeb836c070751"
+                "reference": "5cbcbd636582e0592532b8731049f22da2402457"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/757f91450f90ccb6b58d027eca9aeb836c070751",
-                "reference": "757f91450f90ccb6b58d027eca9aeb836c070751",
+                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/5cbcbd636582e0592532b8731049f22da2402457",
+                "reference": "5cbcbd636582e0592532b8731049f22da2402457",
                 "shasum": ""
             },
             "require": {
