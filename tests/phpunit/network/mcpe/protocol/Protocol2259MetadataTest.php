@@ -37,6 +37,14 @@ final class Protocol2259MetadataTest extends TestCase{
 	public function testNewServerboundPacketsAreRegistered() : void{
 		$pool = new PacketPool();
 		self::assertInstanceOf(
+			ClientboundOnlineMusicPlaybackResponsePacket::class,
+			$pool->getPacketById(ProtocolInfo::CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE_PACKET)
+		);
+		self::assertInstanceOf(
+			ClientboundMusicPlaybackFailurePacket::class,
+			$pool->getPacketById(ProtocolInfo::CLIENTBOUND_MUSIC_PLAYBACK_FAILURE_PACKET)
+		);
+		self::assertInstanceOf(
 			ServerboundRequestOnlineMusicPlaybackPacket::class,
 			$pool->getPacketById(ProtocolInfo::SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET)
 		);
