@@ -89,6 +89,9 @@ class NetworkSettingsPacket extends DataPacket implements ClientboundPacket{
 		$this->clientThrottleThreshold = Byte::readUnsigned($in);
 		$this->clientThrottleScalar = LE::readFloat($in);
 		$this->sctpRecoveryProfile = Byte::readUnsigned($in);
+		if(!in_array($this->sctpRecoveryProfile, [self::SCTP_RECOVERY_PROFILE_DEFAULT, self::SCTP_RECOVERY_PROFILE_FAST, self::SCTP_RECOVERY_PROFILE_BALANCED], true)){
+			throw new PacketDecodeException("Invalid SCTP recovery profile: " . $this->sctpRecoveryProfile);
+		}
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
