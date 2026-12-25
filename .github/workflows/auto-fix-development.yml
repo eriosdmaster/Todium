@@ -1,4 +1,5 @@
 name: Normalize Todium development sources
+# Regenerate sources whenever BedrockData or PHP protocol files change.
 
 on:
   push:
