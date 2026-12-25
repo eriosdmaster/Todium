@@ -1,4 +1,5 @@
 name: Refresh Bedrock dependency lock
+# Keep lock references pinned to the current fork branch heads.
 
 on:
   push:
