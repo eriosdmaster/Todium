@@ -30,6 +30,7 @@ final class BedrockDataFiles{
 		//NOOP
 	}
 
+	public const UPDATING_1_26_70_MD = BEDROCK_DATA_PATH . '/UPDATING-1.26.70.md';
 	public const BANNER_PATTERNS_JSON = BEDROCK_DATA_PATH . '/banner_patterns.json';
 	public const BIOME_DEFINITIONS_JSON = BEDROCK_DATA_PATH . '/biome_definitions.json';
 	public const BIOME_ID_MAP_JSON = BEDROCK_DATA_PATH . '/biome_id_map.json';
@@ -50,4 +51,5 @@ final class BedrockDataFiles{
 	public const R16_TO_CURRENT_ITEM_MAP_JSON = BEDROCK_DATA_PATH . '/r16_to_current_item_map.json';
 	public const RECIPES = BEDROCK_DATA_PATH . '/recipes';
 	public const REQUIRED_ITEM_LIST_JSON = BEDROCK_DATA_PATH . '/required_item_list.json';
+	public const TOOLS = BEDROCK_DATA_PATH . '/tools';
 }
