@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e4fb3af7b799e6e31ced42522c156def",
+    "content-hash": "a0b5d886e6b8e5d5365dccf14cd3ad00",
     "packages": [
         {
             "name": "adhocore/json-comment",
@@ -217,15 +217,14 @@
                 "shasum": ""
             },
             "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "CC0-1.0"
             ],
             "description": "Blobs of data generated from Minecraft: Bedrock Edition, used by PocketMine-MP",
             "support": {
-                "issues": "https://github.com/pmmp/BedrockData/issues",
                 "source": "https://github.com/eriosdmaster/BedrockData/tree/bedrock-1.26.70"
-            }
+            },
+            "time": "2026-12-24T22:31:09+00:00"
         },
         {
             "name": "pocketmine/bedrock-item-upgrade-schema",
@@ -259,12 +258,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/eriosdmaster/BedrockProtocol.git",
-                "reference": "348f8970ab907dad9581f3e8eefe1f5eeebf8686"
+                "reference": "fb1497a0d3d75a15e07130b65ff0dadbfeb19b1e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/348f8970ab907dad9581f3e8eefe1f5eeebf8686",
-                "reference": "348f8970ab907dad9581f3e8eefe1f5eeebf8686",
+                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/fb1497a0d3d75a15e07130b65ff0dadbfeb19b1e",
+                "reference": "fb1497a0d3d75a15e07130b65ff0dadbfeb19b1e",
                 "shasum": ""
             },
             "require": {
@@ -281,7 +280,8 @@
                 "phpstan/phpstan": "2.1.0",
                 "phpstan/phpstan-phpunit": "^2.0.0",
                 "phpstan/phpstan-strict-rules": "^2.0.0",
-                "phpunit/phpunit": "^9.5 || ^10.0 || ^11.0"
+                "phpunit/phpunit": "^9.5 || ^10.0 || ^11.0",
+                "pocketmine/ext-encoding-polyfill": "^1.0"
             },
             "type": "library",
             "autoload": {
@@ -289,15 +289,24 @@
                     "pocketmine\\network\\mcpe\\protocol\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "pocketmine\\network\\mcpe\\protocol\\": "tests/phpunit/"
+                }
+            },
+            "scripts": {
+                "update-create-methods": [
+                    "@php tools/generate-create-static-methods.php"
+                ]
+            },
             "license": [
                 "LGPL-3.0"
             ],
             "description": "An implementation of the Minecraft: Bedrock Edition protocol in PHP",
             "support": {
-                "issues": "https://github.com/pmmp/BedrockProtocol/issues",
                 "source": "https://github.com/eriosdmaster/BedrockProtocol/tree/bedrock-1.26.70"
-            }
+            },
+            "time": "2026-12-25T16:47:40+00:00"
         },
         {
             "name": "pocketmine/binaryutils",
@@ -2794,7 +2803,10 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "pocketmine/bedrock-data": 20,
+        "pocketmine/bedrock-protocol": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
@@ -2830,5 +2842,5 @@
     "platform-overrides": {
         "php": "8.1.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
