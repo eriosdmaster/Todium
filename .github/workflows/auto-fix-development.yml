@@ -1,0 +1,49 @@
+name: Normalize Todium development sources
+
+on:
+  push:
+    branches:
+      - todium/development
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "generated/**"
+      - "composer.json"
+      - "composer.lock"
+      - ".php-cs-fixer.php"
+      - ".github/workflows/auto-fix-development.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  normalize:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: todium/development
+          submodules: true
+      - name: Set up PHP
+        uses: pmmp/setup-php-action@3.2.0
+        with:
+          php-version: "8.2"
+          install-path: "./bin"
+          pm-version-major: 5
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction
+      - name: Regenerate code and apply PHP style
+        run: |
+          composer update-codegen
+          php-cs-fixer fix
+      - name: Commit normalized generated sources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src tests generated
+          if git diff --cached --quiet; then
+            echo "Generated code and PHP style are current."
+          else
+            git commit -m "Normalize generated code and PHP style"
+            git push
+          fi
