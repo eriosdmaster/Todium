@@ -32,10 +32,12 @@ jobs:
           pm-version-major: 5
       - name: Install Composer dependencies
         run: composer install --prefer-dist --no-interaction
+      - name: Install PHP-CS-Fixer
+        run: composer global require friendsofphp/php-cs-fixer:^3 --no-interaction
       - name: Regenerate code and apply PHP style
         run: |
           composer update-codegen
-          php-cs-fixer fix
+          "$(composer global config bin-dir --absolute)/php-cs-fixer" fix
       - name: Commit normalized generated sources
         run: |
           git config user.name "github-actions[bot]"
