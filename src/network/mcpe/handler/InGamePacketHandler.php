@@ -1043,19 +1043,19 @@ class InGamePacketHandler extends PacketHandler{
 	 * matchmaking, signed-audio registration and cursor-drag inventory flows
 	 * are implemented by the server.
 	 */
-	public function handleServerboundStonecutterSetRecipe(\\pocketmine\\network\\mcpe\\protocol\\ServerboundStonecutterSetRecipePacket $packet) : bool{
+	public function handleServerboundStonecutterSetRecipe(\pocketmine\network\mcpe\protocol\ServerboundStonecutterSetRecipePacket $packet) : bool{
 		return true;
 	}
 
-	public function handleServerboundMatchmakingCancel(\\pocketmine\\network\\mcpe\\protocol\\ServerboundMatchmakingCancelPacket $packet) : bool{
+	public function handleServerboundMatchmakingCancel(\pocketmine\network\mcpe\protocol\ServerboundMatchmakingCancelPacket $packet) : bool{
 		return true;
 	}
 
-	public function handleServerboundCursorItemDrag(\\pocketmine\\network\\mcpe\\protocol\\ServerboundCursorItemDragPacket $packet) : bool{
+	public function handleServerboundCursorItemDrag(\pocketmine\network\mcpe\protocol\ServerboundCursorItemDragPacket $packet) : bool{
 		return true;
 	}
 
-	public function handleServerboundRegisterAudioContent(\\pocketmine\\network\\mcpe\\protocol\\ServerboundRegisterAudioContentPacket $packet) : bool{
+	public function handleServerboundRegisterAudioContent(\pocketmine\network\mcpe\protocol\ServerboundRegisterAudioContentPacket $packet) : bool{
 		return true;
 	}
 
