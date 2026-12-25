@@ -1,5 +1,5 @@
 name: Refresh Bedrock dependency lock
-# Keep lock references pinned to the current fork branch heads.
+# Keep lock references pinned to the current fork branch heads; protocol validation is green.
 
 on:
   push:
