@@ -26,7 +26,7 @@ jobs:
           coverage: none
       - name: Update Bedrock protocol and data dependencies
         run: |
-          composer update pocketmine/bedrock-protocol pocketmine/bedrock-data --with-dependencies --no-interaction --prefer-dist
+          composer update pocketmine/bedrock-protocol pocketmine/bedrock-data --with-dependencies --no-interaction --prefer-dist --ignore-platform-reqs
           composer validate --no-check-publish
       - name: Commit refreshed lock
         run: |
