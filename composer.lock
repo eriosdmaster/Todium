@@ -258,12 +258,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/eriosdmaster/BedrockProtocol.git",
-                "reference": "381da727ce7adf73405a566a7ef9a11624432338"
+                "reference": "380a8fc2c7f927f6284206659fc4324a68d20d28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/381da727ce7adf73405a566a7ef9a11624432338",
-                "reference": "381da727ce7adf73405a566a7ef9a11624432338",
+                "url": "https://api.github.com/repos/eriosdmaster/BedrockProtocol/zipball/380a8fc2c7f927f6284206659fc4324a68d20d28",
+                "reference": "380a8fc2c7f927f6284206659fc4324a68d20d28",
                 "shasum": ""
             },
             "require": {
@@ -306,7 +306,7 @@
             "support": {
                 "source": "https://github.com/eriosdmaster/BedrockProtocol/tree/bedrock-1.26.70"
             },
-            "time": "2026-12-25T16:55:54+00:00"
+            "time": "2026-12-25T16:58:27+00:00"
         },
         {
             "name": "pocketmine/binaryutils",
