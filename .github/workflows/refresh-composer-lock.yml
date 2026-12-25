@@ -1,0 +1,41 @@
+name: Refresh Bedrock dependency lock
+
+on:
+  push:
+    branches:
+      - todium/development
+    paths:
+      - ".github/workflows/refresh-composer-lock.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: todium/development
+      - name: Set up PHP and Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+          coverage: none
+      - name: Update Bedrock protocol and data dependencies
+        run: |
+          composer update pocketmine/bedrock-protocol pocketmine/bedrock-data --with-dependencies --no-interaction --prefer-dist
+          composer validate --no-check-publish
+      - name: Commit refreshed lock
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add composer.lock
+          if git diff --cached --quiet; then
+            echo "Composer lock is already current."
+          else
+            git commit -m "Refresh Bedrock 1.26.70 dependency lock"
+            git push
+          fi
