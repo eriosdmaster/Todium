@@ -1,0 +1,65 @@
+<?php
+
+/*
+ * This file is part of BedrockProtocol.
+ * Copyright (C) 2014-2022 PocketMine Team <https://github.com/pmmp/BedrockProtocol>
+ *
+ * BedrockProtocol is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+declare(strict_types=1);
+
+namespace pocketmine\network\mcpe\protocol;
+
+use pmmp\encoding\ByteBufferReader;
+use pmmp\encoding\ByteBufferWriter;
+use pmmp\encoding\LE;
+use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
+use pocketmine\network\mcpe\protocol\types\command\CommandOriginData;
+
+class CommandRequestPacket extends DataPacket implements ServerboundPacket{
+	public const NETWORK_ID = ProtocolInfo::COMMAND_REQUEST_PACKET;
+
+	public string $command;
+	public CommandOriginData $originData;
+	public bool $isInternal;
+	/**
+	 * The command system version the client expects, as a CurrentCmdVersion value. Serialized as a
+	 * fixed int32 since the packet was converted to Cereal (Bedrock 1.26.40).
+	 */
+	public int $version = self::CURRENT_CMD_VERSION;
+	public const CURRENT_CMD_VERSION = 57; //"Latest" in Mojang's CurrentCmdVersion enum
+
+	/**
+	 * @generate-create-func
+	 */
+	public static function create(string $command, CommandOriginData $originData, bool $isInternal, int $version = self::CURRENT_CMD_VERSION) : self{
+		$result = new self;
+		$result->command = $command;
+		$result->originData = $originData;
+		$result->isInternal = $isInternal;
+		$result->version = $version;
+		return $result;
+	}
+
+	protected function decodePayload(ByteBufferReader $in) : void{
+		$this->command = CommonTypes::getString($in);
+		$this->originData = CommonTypes::getCommandOriginData($in);
+		$this->isInternal = CommonTypes::getBool($in);
+		$this->version = LE::readSignedInt($in);
+	}
+
+	protected function encodePayload(ByteBufferWriter $out) : void{
+		CommonTypes::putString($out, $this->command);
+		CommonTypes::putCommandOriginData($out, $this->originData);
+		CommonTypes::putBool($out, $this->isInternal);
+		LE::writeSignedInt($out, $this->version);
+	}
+
+	public function handle(PacketHandlerInterface $handler) : bool{
+		return $handler->handleCommandRequest($this);
+	}
+}

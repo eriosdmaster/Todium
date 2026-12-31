@@ -1,0 +1,7 @@
+name: TodiumCheck
+main: TodiumCheck\Main
+version: 1.0.0
+api: 5.0.0
+load: STARTUP
+author: Todium
+description: Encodes the real login packets and checks them against Mojang's 1.26.70 schemas (development check).
