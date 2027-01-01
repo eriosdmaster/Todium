@@ -1,5 +1,5 @@
 
-name: Todium build
+name: Todium Build
 
 on:
   workflow_dispatch:
@@ -16,20 +16,20 @@ concurrency:
 
 jobs:
   build:
-    name: PHP binary (NetherNet) + Todium.phar
+    name: PHP 8.4.27 + NetherNet + Todium.phar
     runs-on: ubuntu-24.04
     timeout-minutes: 180
 
     steps:
-      # Checkout
+      # 1. Repository
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           submodules: recursive
           fetch-depth: 0
 
-      # Dependencies
-      - name: Install build tools
+      # 2. Dependencies
+      - name: Install build dependencies
         run: |
           set -eux
 
@@ -56,30 +56,25 @@ jobs:
             zip \
             python3
 
-      # Validate dependencies
-      - name: Verify build tools
+      # 3. Verify dependencies
+      - name: Verify build dependencies
         run: |
           set -eux
 
-          command -v gcc
-          command -v g++
-          command -v make
-          command -v cmake
-          command -v ninja
-          command -v autoconf
-          command -v automake
-          command -v libtool
-          command -v re2c
-          command -v bison
-          command -v pkg-config
+          for tool in \
+            gcc g++ make cmake ninja \
+            autoconf automake libtool \
+            re2c bison pkg-config git curl; do
+            command -v "$tool"
+          done
 
           libtool --version
           cmake --version
           ninja --version
           re2c --version
 
-      # Fix permissions
-      - name: Fix build script permissions
+      # 4. Permissions
+      - name: Fix script permissions
         run: |
           set -eux
 
@@ -89,44 +84,48 @@ jobs:
             -name "*.sh" \
             -exec chmod +x {} \;
 
-          test -f tools/todium-build/build-all.sh
-          test -f tools/todium-build/build-tools.sh
+          if [ -f start.sh ]; then
+            chmod +x start.sh
+          else
+            echo "::error::start.sh not found"
+            exit 1
+          fi
 
-      # Environment
-      - name: Configure build environment
+      # 5. Build tools environment
+      - name: Configure environment
         run: |
-          set -eux
-
           echo "CC=gcc" >> "$GITHUB_ENV"
           echo "CXX=g++" >> "$GITHUB_ENV"
-          echo "BUILD_JOBS=4" >> "$GITHUB_ENV"
 
-      # Build
-      - name: Build PHP binary and Todium.phar
+      # 6. Build PHP and NetherNet
+      - name: Build PHP and NetherNet
         run: |
-          set -eux
+          set -Eeuo pipefail
 
           bash tools/todium-build/build-all.sh \
             "$RUNNER_TEMP/todium-build" \
             4
 
-      # Validate outputs
-      - name: Verify build outputs
+      # 7. Validate output files
+      - name: Validate build artifacts
         run: |
           set -eux
 
           BUILD_DIR="$RUNNER_TEMP/todium-build"
 
-          echo "Build output:"
-          find "$BUILD_DIR" -maxdepth 3 -type f -printf '%p (%s bytes)\n'
-
           test -s "$BUILD_DIR/Todium.phar"
           test -s "$BUILD_DIR/todium-php-linux-x86_64.tar.gz"
 
+          echo "Todium.phar:"
+          ls -lh "$BUILD_DIR/Todium.phar"
+
+          echo "PHP bundle:"
+          ls -lh "$BUILD_DIR/todium-php-linux-x86_64.tar.gz"
+
           tar -tzf "$BUILD_DIR/todium-php-linux-x86_64.tar.gz"
 
-      # Upload PHAR
-      - name: Upload Todium PHAR
+      # 8. Upload PHAR
+      - name: Upload Todium.phar
         uses: actions/upload-artifact@v4
         with:
           name: Todium-phar
@@ -134,7 +133,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # Upload PHP binary
+      # 9. Upload PHP
       - name: Upload PHP binary
         uses: actions/upload-artifact@v4
         with:
@@ -142,3 +141,24 @@ jobs:
           path: ${{ runner.temp }}/todium-build/todium-php-linux-x86_64.tar.gz
           if-no-files-found: error
           retention-days: 30
+
+      # 10. Build summary
+      - name: Build summary
+        if: always()
+        run: |
+          echo "## Todium Build" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          BUILD_DIR="$RUNNER_TEMP/todium-build"
+
+          if [ -f "$BUILD_DIR/Todium.phar" ]; then
+            echo "- Todium.phar: generated" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Todium.phar: missing" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          if [ -f "$BUILD_DIR/todium-php-linux-x86_64.tar.gz" ]; then
+            echo "- PHP bundle: generated" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- PHP bundle: missing" >> "$GITHUB_STEP_SUMMARY"
+          fi
