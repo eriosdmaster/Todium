@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: todium-build-${{ github.ref }}
@@ -22,7 +21,6 @@ jobs:
     timeout-minutes: 180
 
     env:
-      BUILD_DIR: ${{ runner.temp }}/todium-build
       BUILD_THREADS: 4
 
     steps:
@@ -33,7 +31,7 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
-      # 2. Dependencies
+      # 2. Install dependencies
       - name: Install build dependencies
         run: |
           set -eux
@@ -61,7 +59,7 @@ jobs:
             zip \
             python3
 
-      # 3. Verify tools
+      # 3. Verify dependencies
       - name: Verify build dependencies
         run: |
           set -eux
@@ -78,7 +76,7 @@ jobs:
           ninja --version
           re2c --version
 
-      # 4. Script permissions
+      # 4. Fix permissions
       - name: Fix script permissions
         run: |
           set -eux
@@ -104,7 +102,7 @@ jobs:
           restore-keys: |
             todium-linux-x64-
 
-      # 6. Prepare environment
+      # 6. Configure environment
       - name: Configure build environment
         run: |
           set -eux
@@ -112,21 +110,21 @@ jobs:
           echo "CC=gcc" >> "$GITHUB_ENV"
           echo "CXX=g++" >> "$GITHUB_ENV"
 
-          mkdir -p "$BUILD_DIR"
+          mkdir -p "$RUNNER_TEMP/todium-build"
 
-          echo "Build directory: $BUILD_DIR"
+          echo "Build directory: $RUNNER_TEMP/todium-build"
 
-      # 7. Build
+      # 7. Build Todium
       - name: Build Todium
         id: build
         run: |
           set -Eeuo pipefail
 
           bash tools/todium-build/build-all.sh \
-            "$BUILD_DIR" \
+            "$RUNNER_TEMP/todium-build" \
             "$BUILD_THREADS"
 
-      # 8. Save cache, including on failure
+      # 8. Save cache even after failure
       - name: Save Todium compilation cache
         if: always() && steps.todium-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -134,7 +132,7 @@ jobs:
           path: |
             ${{ runner.temp }}/todium-build
             tools/todium-build/.tools
-          key: todium-linux-x64-${{ hashFiles('tools/todium-build/build-php.sh', 'tools/todium-build/build-rtc.sh', 'tools/todium-build/build-tools.sh') }}-${{ github.run_id }}
+          key: todium-linux-x64-${{ hashFiles('tools/todium-build/build-php.sh', 'tools/todium-build/build-rtc.sh', 'tools/todium-build/build-tools.sh') }}
 
       # 9. Validate artifacts
       - name: Validate build artifacts
@@ -142,13 +140,12 @@ jobs:
         run: |
           set -eux
 
+          BUILD_DIR="$RUNNER_TEMP/todium-build"
+
           test -s "$BUILD_DIR/Todium.phar"
           test -s "$BUILD_DIR/todium-php-linux-x86_64.tar.gz"
 
-          echo "Todium PHAR:"
           ls -lh "$BUILD_DIR/Todium.phar"
-
-          echo "PHP bundle:"
           ls -lh "$BUILD_DIR/todium-php-linux-x86_64.tar.gz"
 
           tar -tzf "$BUILD_DIR/todium-php-linux-x86_64.tar.gz"
@@ -173,14 +170,15 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # 12. Diagnostic summary
+      # 12. Summary
       - name: Build summary
         if: always()
         run: |
+          BUILD_DIR="$RUNNER_TEMP/todium-build"
+
           echo "## Todium Build" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-
-          echo "- Cache restored: ${{ steps.todium-cache.outputs.cache-hit }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Cache hit: ${{ steps.todium-cache.outputs.cache-hit }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Build status: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
 
           if [ -s "$BUILD_DIR/Todium.phar" ]; then
@@ -193,13 +191,4 @@ jobs:
             echo "- PHP bundle: generated" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "- PHP bundle: missing" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-          if [ -f "$BUILD_DIR/php-install.log" ]; then
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "### PHP build log available" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-          if [ -f "$BUILD_DIR/rtc-build.log" ]; then
-            echo "### NetherNet build log available" >> "$GITHUB_STEP_SUMMARY"
           fi
