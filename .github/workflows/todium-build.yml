@@ -26,7 +26,7 @@ jobs:
     steps:
       # 1. Checkout
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
@@ -93,7 +93,7 @@ jobs:
       # 5. Restore compilation cache
       - name: Restore Todium compilation cache
         id: todium-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ${{ runner.temp }}/todium-build
@@ -127,7 +127,7 @@ jobs:
       # 8. Save cache even after failure
       - name: Save Todium compilation cache
         if: always() && steps.todium-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             ${{ runner.temp }}/todium-build
@@ -153,7 +153,7 @@ jobs:
       # 10. Upload PHAR
       - name: Upload Todium PHAR
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Todium-phar
           path: ${{ runner.temp }}/todium-build/Todium.phar
@@ -163,7 +163,7 @@ jobs:
       # 11. Upload PHP binary
       - name: Upload PHP binary
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: todium-php-linux-x86_64
           path: ${{ runner.temp }}/todium-build/todium-php-linux-x86_64.tar.gz
