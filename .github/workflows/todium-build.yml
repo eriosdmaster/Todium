@@ -7,6 +7,13 @@ on:
     tags:
       - "*"
 
+permissions:
+  contents: read
+
+concurrency:
+  group: todium-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: PHP binary (NetherNet) + Todium.phar
@@ -14,35 +21,124 @@ jobs:
     timeout-minutes: 180
 
     steps:
-      - uses: actions/checkout@v6
+      # Checkout
+      - name: Checkout repository
+        uses: actions/checkout@v6
         with:
-          submodules: true
+          submodules: recursive
+          fetch-depth: 0
 
+      # Dependencies
       - name: Install build tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            bison libtool ninja-build patchelf re2c \
-            build-essential cmake autoconf automake pkg-config git curl perl xz-utils
+          set -eux
 
+          sudo apt-get update
+
+          sudo apt-get install -y --no-install-recommends \
+            bison \
+            libtool \
+            libtool-bin \
+            ninja-build \
+            patchelf \
+            re2c \
+            build-essential \
+            cmake \
+            autoconf \
+            automake \
+            pkg-config \
+            git \
+            curl \
+            perl \
+            xz-utils \
+            ca-certificates \
+            unzip \
+            zip \
+            python3
+
+      # Validate dependencies
+      - name: Verify build tools
+        run: |
+          set -eux
+
+          command -v gcc
+          command -v g++
+          command -v make
+          command -v cmake
+          command -v ninja
+          command -v autoconf
+          command -v automake
+          command -v libtool
+          command -v re2c
+          command -v bison
+          command -v pkg-config
+
+          libtool --version
+          cmake --version
+          ninja --version
+          re2c --version
+
+      # Fix permissions
       - name: Fix build script permissions
         run: |
-          chmod +x tools/todium-build/*.sh
+          set -eux
 
-      - name: Build the PHP binary and the phar
+          find tools/todium-build \
+            -maxdepth 1 \
+            -type f \
+            -name "*.sh" \
+            -exec chmod +x {} \;
+
+          test -f tools/todium-build/build-all.sh
+          test -f tools/todium-build/build-tools.sh
+
+      # Environment
+      - name: Configure build environment
         run: |
-          bash tools/todium-build/build-all.sh "$RUNNER_TEMP/todium-build" 4
+          set -eux
 
-      - name: Upload the phar
+          echo "CC=gcc" >> "$GITHUB_ENV"
+          echo "CXX=g++" >> "$GITHUB_ENV"
+          echo "BUILD_JOBS=4" >> "$GITHUB_ENV"
+
+      # Build
+      - name: Build PHP binary and Todium.phar
+        run: |
+          set -eux
+
+          bash tools/todium-build/build-all.sh \
+            "$RUNNER_TEMP/todium-build" \
+            4
+
+      # Validate outputs
+      - name: Verify build outputs
+        run: |
+          set -eux
+
+          BUILD_DIR="$RUNNER_TEMP/todium-build"
+
+          echo "Build output:"
+          find "$BUILD_DIR" -maxdepth 3 -type f -printf '%p (%s bytes)\n'
+
+          test -s "$BUILD_DIR/Todium.phar"
+          test -s "$BUILD_DIR/todium-php-linux-x86_64.tar.gz"
+
+          tar -tzf "$BUILD_DIR/todium-php-linux-x86_64.tar.gz"
+
+      # Upload PHAR
+      - name: Upload Todium PHAR
         uses: actions/upload-artifact@v4
         with:
           name: Todium-phar
           path: ${{ runner.temp }}/todium-build/Todium.phar
           if-no-files-found: error
+          retention-days: 30
 
-      - name: Upload the PHP binary
+      # Upload PHP binary
+      - name: Upload PHP binary
         uses: actions/upload-artifact@v4
         with:
           name: todium-php-linux-x86_64
           path: ${{ runner.temp }}/todium-build/todium-php-linux-x86_64.tar.gz
           if-no-files-found: error
+          retention-days: 30
