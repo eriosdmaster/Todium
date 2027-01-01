@@ -1,3 +1,4 @@
+
 name: Todium build
 
 on:
@@ -25,7 +26,9 @@ jobs:
             build-essential cmake autoconf automake pkg-config git curl perl xz-utils
 
       - name: Build the PHP binary and the phar
-        run: tools/todium-build/build-all.sh "$RUNNER_TEMP/todium-build" 4
+        run: |
+          chmod +x tools/todium-build/build-all.sh
+          bash tools/todium-build/build-all.sh "$RUNNER_TEMP/todium-build" 4
 
       - name: Upload the phar
         uses: actions/upload-artifact@v4
