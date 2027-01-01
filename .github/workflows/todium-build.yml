@@ -1,0 +1,42 @@
+name: Todium build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "*"
+
+jobs:
+  build:
+    name: PHP binary (NetherNet) + Todium.phar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bison libtool ninja-build patchelf re2c \
+            build-essential cmake autoconf automake pkg-config git curl perl xz-utils
+
+      - name: Build the PHP binary and the phar
+        run: tools/todium-build/build-all.sh "$RUNNER_TEMP/todium-build" 4
+
+      - name: Upload the phar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Todium-phar
+          path: ${{ runner.temp }}/todium-build/Todium.phar
+          if-no-files-found: error
+
+      - name: Upload the PHP binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: todium-php-linux-x86_64
+          path: ${{ runner.temp }}/todium-build/todium-php-linux-x86_64.tar.gz
+          if-no-files-found: error
